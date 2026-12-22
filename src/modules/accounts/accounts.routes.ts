@@ -96,18 +96,25 @@ authRouter.post(
     if (!password) {
       throw new HttpError(400, "Kata sandi wajib diisi.");
     }
+    const admin = await prisma.admin.findUnique({ where: { email } });
+    if (admin && verifyPassword(password, admin.passwordHash)) {
+      const token = signToken({ sub: admin.id, role: "admin" });
+      res.json({ token, role: "admin", admin: toAdminDTO(admin) });
+      return;
+    }
     const customer = await prisma.customer.findUnique({ where: { email } });
-    if (!customer || !verifyPassword(password, customer.passwordHash)) {
-      throw new HttpError(401, "Email atau kata sandi salah.");
+    if (customer && verifyPassword(password, customer.passwordHash)) {
+      if (customer.status !== "AKTIF") {
+        throw new HttpError(
+          403,
+          "Akun ini sedang dinonaktifkan. Hubungi tim JULIUS STUDIO.",
+        );
+      }
+      const token = signToken({ sub: customer.id, role: "customer" });
+      res.json({ token, role: "customer", customer: toCustomerDTO(customer) });
+      return;
     }
-    if (customer.status !== "AKTIF") {
-      throw new HttpError(
-        403,
-        "Akun ini sedang dinonaktifkan. Hubungi tim JULIUS STUDIO.",
-      );
-    }
-    const token = signToken({ sub: customer.id, role: "customer" });
-    res.json({ token, customer: toCustomerDTO(customer) });
+    throw new HttpError(401, "Email atau kata sandi salah.");
   }),
 );
 
