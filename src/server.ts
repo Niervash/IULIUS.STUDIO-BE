@@ -15,7 +15,7 @@ export async function startServer(): Promise<void> {
     await ensureDatabaseReady();
     await new Promise<void>((resolve, reject) => {
       const server = app.listen(PORT, HOST, () => {
-        console.log(`Yulius Studio API berjalan di http://localhost:${PORT}`);
+        console.log(`IULIUS.STUDIO API berjalan di http://localhost:${PORT}`);
         console.log(`Health check: http://localhost:${PORT}/api/health`);
         started = true;
         resolve();

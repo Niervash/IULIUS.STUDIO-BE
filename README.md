@@ -1,6 +1,6 @@
-# Yulius (Julius) Studio API — Backend
+# IULIUS.STUDIO API — Backend
 
-Backend REST API untuk JULIUS STUDIO: katalog fashion, akun pelanggan/admin, wishlist, pesanan, newsletter, upload foto produk, dan dashboard admin. Dibangun dengan **Node 22 + TypeScript + Express 4**, **Prisma ORM**, dan **PostgreSQL 16**. Dijalankan juga lewat Docker Compose bersama frontend.
+Backend REST API untuk IULIUS.STUDIO: katalog fashion, akun pelanggan/admin, wishlist, pesanan, newsletter, upload foto produk, dan dashboard admin. Dibangun dengan **Node 22 + TypeScript + Express 4**, **Prisma ORM**, dan **PostgreSQL 16**. Dijalankan juga lewat Docker Compose bersama frontend.
 
 ## Fitur
 

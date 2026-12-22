@@ -92,7 +92,7 @@ export async function requireCustomer(
     if (customer.status !== "AKTIF") {
       throw new HttpError(
         401,
-        "Akun ini sedang dinonaktifkan. Hubungi tim JULIUS STUDIO.",
+        "Akun ini sedang dinonaktifkan. Hubungi tim IULIUS.STUDIO.",
       );
     }
     req.auth = payload;

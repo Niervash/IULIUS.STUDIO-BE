@@ -107,7 +107,7 @@ authRouter.post(
       if (customer.status !== "AKTIF") {
         throw new HttpError(
           403,
-          "Akun ini sedang dinonaktifkan. Hubungi tim JULIUS STUDIO.",
+          "Akun ini sedang dinonaktifkan. Hubungi tim IULIUS.STUDIO.",
         );
       }
       const token = signToken({ sub: customer.id, role: "customer" });
