@@ -35,6 +35,30 @@ AUTO_SEED=true
 MAX_UPLOAD_BYTES=5242880
 ```
 
+## Deploy ke Render (Blueprint)
+
+Repo ini sudah menyertakan `render.yaml`, jadi tidak perlu membuat service/env manual:
+
+1. Push repo ini ke GitHub (`main`).
+2. Buka Render Dashboard → **New → Blueprint** → pilih repo backend.
+3. Klik **Apply** — Render otomatis membuat database PostgreSQL free (`iulius-studio-db`) dan web service free (`iulius-studio-api`) di region Singapore.
+
+Konfigurasi yang otomatis diatur:
+
+- Build: `npm ci --include=dev && npm run build`
+- Start: `npm run db:migrate && npm start` (migrasi Prisma dijalankan sebelum server start)
+- Health check: `/api/health`
+- `DATABASE_URL` dari database Render, `JWT_SECRET` di-generate otomatis, `NODE_VERSION=22`, `AUTO_SEED=true`, `CORS_ORIGIN=*`, `MAX_UPLOAD_BYTES=5242880`.
+
+Setelah deploy berhasil:
+
+- Cek `https://<nama-service>.onrender.com/api/health`.
+- Login admin (`admin@juliusstudio.id` / `admin123`), lalu ganti password dan set `AUTO_SEED=false` di tab Environment.
+- Set `CORS_ORIGIN` ke origin frontend (mis. `https://frontend-anda.com`) setelah frontend di-deploy.
+- Set `VITE_API_URL=https://<nama-service>.onrender.com/api` saat build frontend.
+
+Catatan paket free: web service spin-down saat idle, PostgreSQL free terbatas, dan filesystem ephemeral — gambar produk yang diupload admin akan hilang saat redeploy. Untuk penyimpanan permanen gunakan Cloudinary/S3 atau Render Persistent Disk (berbayar).
+
 ## Menjalankan Lokal (tanpa Docker)
 
 ```bash

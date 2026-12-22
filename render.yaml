@@ -1,0 +1,39 @@
+databases:
+  - name: iulius-studio-db
+    databaseName: iulius_studio
+    user: iulius
+    plan: free
+    region: singapore
+
+services:
+  - type: web
+    name: iulius-studio-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: true
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run db:migrate && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: iulius-studio-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: AUTO_SEED
+        value: "true"
+      - key: MAX_UPLOAD_BYTES
+        value: "5242880"
+      - key: UPLOADS_DIR
+        value: uploads
