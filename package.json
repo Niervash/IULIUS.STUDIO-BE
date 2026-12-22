@@ -1,0 +1,45 @@
+{
+  "name": "yulius-studio-be",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Backend API untuk Yulius (Julius) Studio — katalog fashion, akun, wishlist, pesanan, dan dashboard admin.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "prisma generate && tsc -p tsconfig.json --noEmit",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "tsx src/db/seed.ts",
+    "db:reset": "prisma migrate reset --force --skip-seed && tsx src/db/seed.ts",
+    "db:setup": "prisma migrate deploy && tsx src/db/setupCli.ts --seed",
+    "test": "tsx scripts/test-flows.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "prisma": "6.19.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.23.1",
+    "pg": "^8.23.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "prisma": {
+    "seed": "tsx src/db/seed.ts"
+  }
+}
